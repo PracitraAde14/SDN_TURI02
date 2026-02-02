@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN Turi 2 Blitar - Beranda</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="img/logo-sd.png" alt="Logo SDN Turi 2" style="height: 50px; width: auto;">
+                    <h1 style="margin: 0; font-size: 1.5rem; line-height: 1;">SDN Turi 2 Blitar</h1>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="tenaga-kependidikan.html">Tenaga Kependidikan</a></li>
+                    <li><a href="kegiatan.html">Kegiatan</a></li>
+                    <li><a href="perpustakaan.html">Perpustakaan</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                    <li><a href="alamat.html">Alamat</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Selamat Datang di SDN Turi 2 Blitar</h2>
+        <p>Membentuk Generasi Cerdas, Kreatif, dan Berakhlak Mulia</p>
+        <a href="tentang.html" class="btn">Pelajari Lebih Lanjut</a>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Guru Berkualitas</h3>
+                <p>Tenaga pengajar profesional dan berpengalaman.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Kurikulum Lengkap</h3>
+                <p>Kurikulum nasional dengan pengembangan karakter.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏫</div>
+                <h3>Fasilitas Memadai</h3>
+                <p>Ruang kelas nyaman, perpustakaan, dan lab komputer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Ekstrakurikuler</h3>
+                <p>Berbagai pilihan kegiatan bakat dan minat.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="activities" id="kegiatan">
+        <div class="container">
+            <h2 class="section-title">Sekilas Kegiatan</h2>
+            <div class="activity-grid">
+                <div class="activity-card"><div class="activity-icon">⚽</div><h4>Olahraga</h4></div>
+                <div class="activity-card"><div class="activity-icon">🎵</div><h4>Seni Musik</h4></div>
+                <div class="activity-card"><div class="activity-icon">💻</div><h4>Komputer</h4></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="kegiatan.html" class="btn">Lihat Semua Kegiatan</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="kontak">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h4>Alamat</h4>
+                <p>Jl. Turi, Kec. Sukorejo, Kota Blitar</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <h4>Telepon</h4>
+                <p>(0342) XXX-XXXX</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <h4>Email</h4>
+                <p>sdnturi2@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SDN Turi 2 Blitar. Semua Hak Dilindungi.</p>
+    </footer>
+    
+  <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ==========================================
+            // 1. HEADER & NAVBAR MODERN (GLASS EFFECT)
+            // ==========================================
+            const header = document.querySelector('header');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            // Tambahkan transisi CSS via JS
+            header.style.transition = "all 0.4s ease";
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    // Saat discroll: Efek Kaca (Glassmorphism)
+                    header.style.background = "rgba(255, 255, 255, 0.95)";
+                    header.style.boxShadow = "0 4px 30px rgba(0, 0, 0, 0.1)";
+                    header.style.padding = "10px 20px"; // Sedikit mengecil
+                    header.style.backdropFilter = "blur(5px)";
+                } else {
+                    // Kembali ke awal
+                    header.style.background = "#ffffff";
+                    header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+                    header.style.padding = "15px 20px";
+                }
+            });
+
+            // ==========================================
+            // 2. HERO SECTION DINAMIS (EFEK KETIK)
+            // ==========================================
+            // Kita cari elemen paragraf di hero
+            const heroText = document.querySelector('.hero p');
+            if(heroText) {
+                const phrases = [
+                    "Membentuk Generasi Cerdas", 
+                    "Menciptakan Siswa Kreatif", 
+                    "Membangun Karakter Berakhlak Mulia",
+                    "Sekolah Ramah Anak"
+                ];
+                let phraseIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                let typeSpeed = 100;
+
+                function typeEffect() {
+                    const currentPhrase = phrases[phraseIndex];
+                    
+                    if (isDeleting) {
+                        heroText.textContent = currentPhrase.substring(0, charIndex - 1);
+                        charIndex--;
+                        typeSpeed = 50; // Lebih cepat saat menghapus
+                    } else {
+                        heroText.textContent = currentPhrase.substring(0, charIndex + 1);
+                        charIndex++;
+                        typeSpeed = 100; // Normal saat mengetik
+                    }
+
+                    if (!isDeleting && charIndex === currentPhrase.length) {
+                        isDeleting = true;
+                        typeSpeed = 2000; // Tahan sebentar sebelum menghapus
+                    } else if (isDeleting && charIndex === 0) {
+                        isDeleting = false;
+                        phraseIndex = (phraseIndex + 1) % phrases.length;
+                        typeSpeed = 500;
+                    }
+
+                    setTimeout(typeEffect, typeSpeed);
+                }
+                
+                // Jalankan efek ketik
+                typeEffect();
+            }
+
+            // ==========================================
+            // 3. INJECT FITUR STATISTIK (ANIMASI ANGKA)
+            // ==========================================
+            // Fitur ini biasanya ada di web sekolah bonafit. 
+            // Kita buat elemennya pakai JS dan taruh setelah Hero.
+            
+            // Cek apakah kita di halaman index (Beranda)
+            if (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/')) {
+                const statsSection = document.createElement('section');
+                statsSection.className = 'container';
+                statsSection.style.marginTop = '-30px';
+                statsSection.style.position = 'relative';
+                statsSection.style.zIndex = '10';
+
+                statsSection.innerHTML = `
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                        <div class="stat-box" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); flex: 1; min-width: 200px; text-align: center; border-bottom: 4px solid #667eea;">
+                            <h3 style="font-size: 2.5rem; color: #667eea; margin-bottom: 5px;" data-target="240">0</h3>
+                            <p style="font-weight: bold; color: #555;">Siswa Aktif</p>
+                        </div>
+                        <div class="stat-box" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); flex: 1; min-width: 200px; text-align: center; border-bottom: 4px solid #764ba2;">
+                            <h3 style="font-size: 2.5rem; color: #764ba2; margin-bottom: 5px;" data-target="13">0</h3>
+                            <p style="font-weight: bold; color: #555;">Guru & Staf</p>
+                        </div>
+                        <div class="stat-box" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); flex: 1; min-width: 200px; text-align: center; border-bottom: 4px solid #2ecc71;">
+                            <h3 style="font-size: 2.5rem; color: #2ecc71; margin-bottom: 5px;" data-target="15">0</h3>
+                            <p style="font-weight: bold; color: #555;">Ekstrakurikuler</p>
+                        </div>
+                    </div>
+                `;
+
+                // Masukkan setelah Hero Section
+                const hero = document.querySelector('.hero');
+                if(hero) {
+                    hero.parentNode.insertBefore(statsSection, hero.nextSibling);
+                }
+
+                // Logika Animasi Angka
+                const counters = document.querySelectorAll('.stat-box h3');
+                const speed = 200;
+
+                const runCounter = () => {
+                    counters.forEach(counter => {
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 20);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                    });
+                }
+                
+                // Jalankan saat scroll mencapai area stats
+                let hasRun = false;
+                window.addEventListener('scroll', () => {
+                    const sectionPos = statsSection.getBoundingClientRect().top;
+                    const screenPos = window.innerHeight / 1.3;
+                    if(sectionPos < screenPos && !hasRun){
+                        runCounter();
+                        hasRun = true;
+                    }
+                });
+            }
+
+            // ==========================================
+            // 4. SAMBUTAN WAKTU (GREETING BAR)
+            // ==========================================
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting = "Selamat Datang";
+            let icon = "☀️";
+
+            if (hour < 11) { greeting = "Selamat Pagi"; icon = "🌅"; }
+            else if (hour < 15) { greeting = "Selamat Siang"; icon = "☀️"; }
+            else if (hour < 18) { greeting = "Selamat Sore"; icon = "🌇"; }
+            else { greeting = "Selamat Malam"; icon = "🌙"; }
+
+            // Inject Bar di paling atas body
+            const greetingBar = document.createElement('div');
+            greetingBar.innerHTML = `<div style="max-width: 1200px; margin: 0 auto;">${icon} ${greeting}, Generasi Penerus Bangsa! | 📅 ${date.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>`;
+            
+            // Style greeting bar
+            Object.assign(greetingBar.style, {
+                background: '#333',
+                color: '#fff',
+                textAlign: 'center',
+                fontSize: '0.85rem',
+                padding: '8px 0',
+                position: 'relative',
+                zIndex: '1001'
+            });
+
+            document.body.prepend(greetingBar);
+
+            // ==========================================
+            // 5. TOMBOL "BACK TO TOP"
+            // ==========================================
+            const toTopBtn = document.createElement('button');
+            toTopBtn.innerHTML = "⬆";
+            Object.assign(toTopBtn.style, {
+                position: 'fixed',
+                bottom: '30px',
+                right: '30px',
+                width: '50px',
+                height: '50px',
+                borderRadius: '50%',
+                background: '#667eea',
+                color: 'white',
+                border: 'none',
+                fontSize: '1.2rem',
+                cursor: 'pointer',
+                display: 'none', // Sembunyi dulu
+                boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+                zIndex: '999',
+                transition: 'all 0.3s'
+            });
+
+            toTopBtn.onmouseover = () => toTopBtn.style.transform = "scale(1.1)";
+            toTopBtn.onmouseout = () => toTopBtn.style.transform = "scale(1)";
+            
+            toTopBtn.onclick = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            document.body.appendChild(toTopBtn);
+
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 300) {
+                    toTopBtn.style.display = 'block';
+                } else {
+                    toTopBtn.style.display = 'none';
+                }
+            });
+
+            // ==========================================
+            // 6. ANIMASI MUNCUL (SCROLL FADE-IN)
+            // ==========================================
+            const animatedElements = document.querySelectorAll('.feature-card, .activity-card, .contact-item, h2');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            });
+
+            animatedElements.forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)"; // Easing yang smooth
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

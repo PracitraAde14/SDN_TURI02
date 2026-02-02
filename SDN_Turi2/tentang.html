@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - SDN Turi 2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+         <div class="header-content">
+            <div class="logo">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="img/logo-sd.png" alt="Logo SDN Turi 2" style="height: 50px; width: auto;">
+                    <h1 style="margin: 0; font-size: 1.5rem; line-height: 1;">SDN Turi 2 Blitar</h1>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="tenaga-kependidikan.html">Tenaga Kependidikan</a></li>
+                    <li><a href="kegiatan.html">Kegiatan</a></li>
+                    <li><a href="perpustakaan.html">Perpustakaan</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                    <li><a href="alamat.html">Alamat</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Tentang SDN Turi 2</h2>
+        <p>Profil, Akreditasi, dan Peserta Didik</p>
+    </section>
+
+    <section class="container">
+        
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 40px;">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Profil Sekolah</h2>
+            <div style="text-align: justify; line-height: 1.8; color: #444;">
+                <p style="margin-bottom: 15px;">
+                    UPT Satuan Pendidikan SDN Turi 2 merupakan salah satu sekolah jenjang SD berstatus Negeri yang berada di wilayah Kec. Sukorejo, Kota Blitar, Jawa Timur. UPT Satuan Pendidikan SDN Turi 2 didirikan pada tanggal <strong>17 April 1973</strong> dengan Nomor SK Pendirian <strong>Inpres No. 10</strong> yang berada dalam naungan Kementerian Pendidikan dan Kebudayaan.
+                </p>
+                <p style="margin-bottom: 15px;">
+                    Dalam kegiatan pembelajaran, sekolah yang memiliki 240 siswa ini dibimbing oleh 13 guru yang profesional di bidangnya. Kepala Sekolah UPT Satuan Pendidikan SDN Turi 2 saat ini adalah <strong>Kibtiyani</strong>. Operator yang bertanggung jawab adalah <strong>Wibatsu Karebet Yoseph</strong>.
+                </p>
+                <p>
+                    Dengan adanya keberadaan UPT Satuan Pendidikan SDN Turi 2, diharapkan dapat memberikan kontribusi dalam mencerdaskan anak bangsa di wilayah Kec. Sukorejo, Kota Blitar.
+                </p>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card" style="text-align: left;">
+                <div class="feature-icon">🏆</div>
+                <h3>Akreditasi & Sertifikasi</h3>
+                <p style="margin-top: 10px; line-height: 1.6;">
+                    Sekolah ini telah terakreditasi <strong>A</strong> dengan Nomor SK Akreditasi <strong>200/BAP-S/M/SK/X/2016</strong> pada tanggal 25 Oktober 2016.
+                </p>
+            </div>
+
+            <div class="feature-card" style="text-align: left;">
+                <div class="feature-icon">👥</div>
+                <h3>Peserta Didik</h3>
+                <p style="margin-top: 10px; line-height: 1.6;">
+                    Pada saat artikel ini ditulis, UPT Satuan Pendidikan SDN Turi 2 memiliki total <strong>240 siswa</strong> yang terdiri dari:
+                </p>
+                <ul style="margin-top: 10px; list-style: disc; margin-left: 20px;">
+                    <li><strong>123</strong> Siswa Laki-laki</li>
+                    <li><strong>117</strong> Siswa Perempuan</li>
+                </ul>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    *Jumlah siswa laki-laki lebih banyak dari siswa perempuan.
+                </p>
+            </div>
+        </div>
+
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ============================================
+            // 1. VISUALISASI DATA SISWA (AUTO GRAPHIC)
+            // ============================================
+            // Mencari list jumlah siswa dan mengubahnya jadi grafik batang
+            const studentList = document.querySelectorAll('.feature-card ul li');
+            const totalStudents = 240; // Total dari HTML
+
+            if(studentList.length > 0) {
+                studentList.forEach(item => {
+                    // Ambil angka dari teks (misal: "123 Siswa Laki-laki")
+                    const text = item.innerText;
+                    const number = parseInt(text.match(/\d+/)[0]); 
+                    const isMale = text.toLowerCase().includes('laki');
+                    
+                    // Hitung persentase lebar bar
+                    const percentage = (number / totalStudents) * 100;
+                    const color = isMale ? '#667eea' : '#e91e63'; // Biru utk Laki, Pink utk Perempuan
+
+                    // Buat elemen Bar
+                    const barContainer = document.createElement('div');
+                    Object.assign(barContainer.style, {
+                        background: '#eee',
+                        borderRadius: '10px',
+                        height: '10px',
+                        width: '100%',
+                        marginTop: '5px',
+                        marginBottom: '15px',
+                        overflow: 'hidden'
+                    });
+
+                    const barFill = document.createElement('div');
+                    Object.assign(barFill.style, {
+                        height: '100%',
+                        width: '0%', // Mulai dari 0 untuk animasi
+                        background: color,
+                        borderRadius: '10px',
+                        transition: 'width 1.5s ease-out'
+                    });
+
+                    // Susun elemen
+                    barContainer.appendChild(barFill);
+                    item.appendChild(barContainer);
+
+                    // Jalankan animasi setelah jeda sedikit
+                    setTimeout(() => {
+                        barFill.style.width = percentage + '%';
+                    }, 500);
+                });
+            }
+
+            // ============================================
+            // 2. KALKULATOR USIA SEKOLAH OTOMATIS
+            // ============================================
+            // Menghitung umur sekolah dari 1973 sampai sekarang
+            const foundedYear = 1973;
+            const currentYear = new Date().getFullYear();
+            const age = currentYear - foundedYear;
+
+            // Cari paragraf profil pertama untuk disisipkan Badge
+            const profileText = document.querySelector('.container div p strong'); // Target tahun 1973
+            const profileSection = document.querySelector('.container div'); // Kotak profil
+
+            if(profileSection) {
+                const badge = document.createElement('div');
+                badge.innerHTML = `🌟 Telah Melayani Selama <strong>${age} Tahun</strong>`;
+                Object.assign(badge.style, {
+                    display: 'inline-block',
+                    background: 'linear-gradient(45deg, #FF9800, #F44336)',
+                    color: 'white',
+                    padding: '8px 20px',
+                    borderRadius: '20px',
+                    fontSize: '0.9rem',
+                    marginBottom: '20px',
+                    boxShadow: '0 4px 10px rgba(244, 67, 54, 0.3)',
+                    fontWeight: 'bold'
+                });
+
+                // Sisipkan di paling atas kotak profil
+                profileSection.insertBefore(badge, profileSection.firstChild);
+            }
+
+            // ============================================
+            // 3. HIGHLIGHT AKREDITASI (EFEK GLOW)
+            // ============================================
+            const accreditationCard = document.querySelector('.feature-card h3'); 
+            // Kita cari elemen yang mengandung kata "Akreditasi"
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                if(card.innerHTML.includes('Akreditasi')) {
+                    const accreditationText = card.querySelector('strong'); // Huruf "A"
+                    if(accreditationText && accreditationText.innerText.trim() === 'A') {
+                        // Style khusus untuk Huruf A
+                        Object.assign(accreditationText.style, {
+                            fontSize: '3rem',
+                            display: 'block',
+                            color: '#667eea',
+                            textShadow: '0 0 20px rgba(102, 126, 234, 0.5)',
+                            margin: '10px 0'
+                        });
+                        
+                        // Tambahkan label "Unggul" di bawahnya
+                        const label = document.createElement('div');
+                        label.innerText = "Sangat Baik / Unggul";
+                        label.style.color = "#4CAF50";
+                        label.style.fontWeight = "bold";
+                        label.style.fontSize = "0.9rem";
+                        
+                        accreditationText.parentNode.insertBefore(label, accreditationText.nextSibling);
+                    }
+                }
+            });
+
+            // ============================================
+            // 4. NAVIGASI AKTIF & SCROLL (STANDAR PRO)
+            // ============================================
+            // Highlight Menu Aktif
+            const menuItems = document.querySelectorAll('nav ul li a');
+            const currentLocation = location.href;
+            menuItems.forEach(link => {
+                if(link.href === currentLocation || link.href.includes('tentang.html')) {
+                    link.style.color = "#667eea";
+                    link.style.borderBottom = "2px solid #667eea";
+                }
+            });
+
+            // Glassmorphism Header saat Scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.background = "rgba(255, 255, 255, 0.95)";
+                    header.style.boxShadow = "0 4px 30px rgba(0, 0, 0, 0.1)";
+                    header.style.backdropFilter = "blur(5px)";
+                } else {
+                    header.style.background = "#ffffff";
+                    header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+                }
+            });
+
+            // Scroll Reveal Animation (Fade In)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            });
+
+            const animatedElements = document.querySelectorAll('.feature-card, .container > div, p');
+            animatedElements.forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "all 0.6s ease-out";
+                observer.observe(el);
+            });
+
+        });
+    </script>
+    <footer>
+        <p>&copy; 2024 SDN Turi 2 Blitar. Semua Hak Dilindungi.</p>
+        <p>Kec. Sukorejo, Kota Blitar, Jawa Timur</p>
+    </footer>
+</body>
+</html>
